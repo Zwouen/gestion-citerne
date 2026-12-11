@@ -35,7 +35,7 @@ Une citerne se remplit par un système extérieur (hors étude). Trois détecteu
 
 ![Schéma de fonctionnement](docs/schema_fonctionnement.png)
 
-![Chaîne d'information et chaîne d'énergie](docs/chaine_information.png)
+![Chaîne d'information et chaîne d'énergie](docs/chaine_information_energie.png)
 
 ## Fonctionnement
 
@@ -113,13 +113,13 @@ Sur une carte réelle, installer la bibliothèque `LiquidCrystal_I2C` (gestionna
 ```
 gestion-citerne/
 ├── citerne/
-│   └── citerne.ino               programme ESP32 commenté
+│   └── citerne.ino                    programme ESP32 commenté
 ├── docs/
-│   ├── schema_fonctionnement.png schéma de fonctionnement
-│   ├── chaine_information.png    chaîne d'information et chaîne d'énergie
-│   └── sysml/                    6 diagrammes SysML (uc, req, bdd, ibd, stm, sd)
+│   ├── schema_fonctionnement.png      schéma de fonctionnement
+│   ├── chaine_information_energie.png chaîne d'information et chaîne d'énergie
+│   └── sysml/                         6 diagrammes SysML (uc, req, bdd, ibd, stm, sd)
 ├── captures/
-│   └── montage_mokxi.png         câblage dans la simulation Mokxi
+│   └── montage_mokxi.png              câblage dans la simulation Mokxi
 └── README.md
 ```
 
