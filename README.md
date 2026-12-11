@@ -133,13 +133,20 @@ gestion-citerne/
 | Essai | N1 N2 N3 | Résultat attendu | Résultat observé |
 |---|---|---|---|
 | Niveau 0 | 0 0 0 | P1 OFF, P2 OFF, voyant OFF, sirène OFF | conforme : LCD « CITERNE:NIVEAU 0 / P1:OFF P2:OFF » |
-| Niveau 1 | 1 0 0 | P1 ON, P2 OFF, alarme OFF | conforme : LCD « CITERNE:NIVEAU 1 / P1:ON P2:OFF » |
-| Niveau 2 | 1 1 0 | P1 ON, P2 ON, alarme OFF | conforme : LCD « CITERNE:NIVEAU 2 / P1:ON P2:ON » |
+| Niveau 1 | 1 0 0 | P1 ON, P2 OFF, voyant vert ON, sirène OFF | conforme : LCD « CITERNE:NIVEAU 1 / P1:ON P2:OFF » |
+| Niveau 2 | 1 1 0 | P1 ON, P2 ON, sirène OFF | conforme : LCD « CITERNE:NIVEAU 2 / P1:ON P2:ON » |
 | Niveau critique | 1 1 1 | P1 ON, P2 ON, voyant ON, sirène ON | à compléter |
-| Retour 3 → 2 | 1 1 0 | alarme OFF, deux pompes ON | à compléter |
-| Retour au niveau 1 | 1 0 0 | P1 ON, P2 OFF | à compléter |
-| Retour au niveau 0 | 0 0 0 | toutes les sorties OFF | à compléter |
-| État incohérent | 0 1 0 | anomalie détectée, état sûr appliqué | à compléter |
+| Retour 3 → 2 | 1 1 0 | sirène OFF, deux pompes ON | à compléter |
+| Retour au niveau 1 | 1 0 0 | P1 ON, P2 OFF | conforme : LCD « CITERNE:NIVEAU 1 / P1:ON P2:OFF  |
+| Retour au niveau 0 | 0 0 0 | toutes les sorties OFF | conforme : LCD « CITERNE:NIVEAU 0 / P1:OFF P2:OFF  |
+| État incohérent | 0 1 0 | anomalie détectée, état sûr appliqué | conforme : LCD « ERREUR NIVEAU / POMPES ARRETÉES » |
+| État incohérent | 0 0 1 | anomalie détectée, état sûr appliqué | conforme : LCD « ERREUR NIVEAU / POMPES ARRETÉES » |
+| État incohérent | 0 1 1 | anomalie détectée, état sûr appliqué | conforme : LCD « ERREUR NIVEAU / POMPES ARRETÉES » |
+| État incohérent | 1 0 1 | anomalie détectée, état sûr appliqué | conforme : LCD « ERREUR NIVEAU / POMPES ARRETÉES » |
+| Retourne erreur | 1 0 0 | RESET MANUELLE | conforme : LCD « ERREUR NIVEAU / APPUYER RESET » |
+| Retourne erreur | 1 1 0 | RESET MANUELLE | conforme : LCD « ERREUR NIVEAU / APPUYER RESET » |
+| Retourne erreur | 1 1 1 | RESET MANUELLE | conforme : LCD « ERREUR NIVEAU / APPUYER RESET » |
+
 
 ## Limites connues
 
