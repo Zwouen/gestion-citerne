@@ -133,8 +133,8 @@ gestion-citerne/
 | Essai | N1 N2 N3 | Résultat attendu | Résultat observé |
 |---|---|---|---|
 | Niveau 0 | 0 0 0 | P1 OFF, P2 OFF, voyant OFF, sirène OFF | conforme : LCD « CITERNE:NIVEAU 0 / P1:OFF P2:OFF » |
-| Niveau 1 | 1 0 0 | P1 ON, P2 OFF, alarme OFF | à compléter |
-| Niveau 2 | 1 1 0 | P1 ON, P2 ON, alarme OFF | à compléter |
+| Niveau 1 | 1 0 0 | P1 ON, P2 OFF, alarme OFF | conforme : LCD « CITERNE:NIVEAU 1 / P1:ON P2:OFF » |
+| Niveau 2 | 1 1 0 | P1 ON, P2 ON, alarme OFF | conforme : LCD « CITERNE:NIVEAU 2 / P1:ON P2:ON » |
 | Niveau critique | 1 1 1 | P1 ON, P2 ON, voyant ON, sirène ON | à compléter |
 | Retour 3 → 2 | 1 1 0 | alarme OFF, deux pompes ON | à compléter |
 | Retour au niveau 1 | 1 0 0 | P1 ON, P2 OFF | à compléter |
