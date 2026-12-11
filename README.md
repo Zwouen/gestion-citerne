@@ -1,13 +1,10 @@
 # Gestion automatisée d'une citerne
 
-![Carte](https://img.shields.io/badge/carte-ESP32--S3--DevKitC--1-E7352C)
-![Langage](https://img.shields.io/badge/langage-Arduino%20C%2B%2B-00979D)
-![Simulation](https://img.shields.io/badge/simulation-Mokxi-6E40C9)
-![Version](https://img.shields.io/badge/version-2.0-2563EB)
-![Statut](https://img.shields.io/badge/statut-en%20cours%20de%20test-F59E0B)
 
 Automatisme de vidange d'une citerne piloté par un ESP32-S3 : trois détecteurs de niveau, deux pompes, une alarme et un afficheur LCD.
-Projet de TP du **BTS CIEL option ER** (cybersécurité, informatique et réseaux, électronique), réalisé en simulation sous Mokxi.
+Projet de TP du **BTS CIEL option ER** (cybersécurité, informatique et réseaux, électronique).
+
+> **Partie 1 : simulation.** Ce dépôt contient l'automatisme testé dans le simulateur Mokxi. La **partie 2** ajoutera une page Web de supervision hébergée par l'ESP32 (voir [Suite du projet](#suite-du-projet)).
 
 **▶ [Ouvrir la simulation Mokxi](https://app.mokxi.com/p/DhcmLSLTggX9p4Dd)**
 
@@ -24,7 +21,7 @@ Projet de TP du **BTS CIEL option ER** (cybersécurité, informatique et réseau
 - [Structure du dépôt](#structure-du-dépôt)
 - [Essais](#essais)
 - [Limites connues](#limites-connues)
-- [Feuille de route](#feuille-de-route)
+- [Suite du projet](#suite-du-projet)
 - [Auteur et remerciements](#auteur-et-remerciements)
 
 ## Présentation
@@ -135,7 +132,7 @@ gestion-citerne/
 
 | Essai | N1 N2 N3 | Résultat attendu | Résultat observé |
 |---|---|---|---|
-| Niveau 0 | 0 0 0 | P1 OFF, P2 OFF, voyant OFF, sirène OFF | à compléter |
+| Niveau 0 | 0 0 0 | P1 OFF, P2 OFF, voyant OFF, sirène OFF | conforme : LCD « CITERNE:NIVEAU 0 / P1:OFF P2:OFF » |
 | Niveau 1 | 1 0 0 | P1 ON, P2 OFF, alarme OFF | à compléter |
 | Niveau 2 | 1 1 0 | P1 ON, P2 ON, alarme OFF | à compléter |
 | Niveau critique | 1 1 1 | P1 ON, P2 ON, voyant ON, sirène ON | à compléter |
@@ -149,16 +146,16 @@ gestion-citerne/
 - **Relais :** un module relais 5 V « active low » à optocoupleurs, piloté en 3,3 V par l'ESP32, peut rester collé. En réel, il faut un module réglable en « high level trigger » ou compatible 3,3 V.
 - **Buzzer :** un buzzer actif ne joue qu'une seule fréquence, donc la sirène est un son continu. Une vraie sirène à deux tons demanderait un buzzer passif ou un piezo.
 
-## Feuille de route
+## Suite du projet
 
-- [x] **v1.0** : automatisme, LCD et page Web de supervision (non testable dans la simulation)
-- [x] **v2.0** : version publiée, sans la page Web
-- [ ] Compléter les résultats d'essais dans la simulation
-- [ ] Réintégrer la page Web de supervision (route JSON `/api/status`) dans une branche dédiée, puis la tester sur une carte réelle
-- [ ] Montage sur matériel réel
+| Partie | Contenu | État |
+|---|---|---|
+| 1. Simulation | automatisme, alarme, état sûr, LCD, essais sous Mokxi | réalisée |
+| 2. Supervision Web | page Web consultative servie par l'ESP32 (route JSON `/api/status`, actualisation chaque seconde), développée dans une branche dédiée | à venir |
+| 3. Matériel réel | montage et essais sur une vraie carte ESP32-S3 | à venir |
 
 ## Auteur et remerciements
 
-**Enzo** ([Zwouen](https://github.com/Zwouen)) : BTS CIEL option ER, 1re année, 2026-2027.
+**Enzo** : BTS CIEL option ER, 1re année, 2026-2027.
 
 Ce projet a été réalisé avec l'aide de **Claude**, l'assistant IA d'[Anthropic](https://www.anthropic.com). Claude a contribué à la conception du câblage, à l'écriture et à la relecture du programme, aux schémas, aux diagrammes SysML et à cette documentation. Les choix techniques, les tests en simulation et la validation restent ceux de l'auteur. Les commits concernés portent la mention `Co-Authored-By: Claude`.
