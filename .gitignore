@@ -1,0 +1,6 @@
+# Fichiers de compilation
+build/
+*.bin
+*.elf
+# Identifiants Wi-Fi réels (ne jamais publier)
+secrets.h
