@@ -69,7 +69,7 @@ Une citerne se remplit par un système extérieur (hors étude). Trois détecteu
 | LCD | LCD 1602 I²C, adresse 0x27 | affichage local |
 | — | convertisseur de niveaux BSS138 (3,3 V ↔ 5 V) | bus I²C entre l'ESP32 et le LCD |
 | V1 | LED rouge + 220 Ω | voyant d'alarme |
-| — | LED jaune et LED verte + 220 Ω | témoins des pompes P1 et P2 |
+| — | LED verte et LED jaune + 220 Ω | témoins des pompes P1 et P2 |
 | BZ | buzzer actif 5 V | sirène |
 | Q1, R1, R2 | transistor NPN 2N2222, 1 kΩ (base), 10 kΩ (base-GND) | commande du buzzer |
 | — | alimentation de breadboard MB102 (5 V) | relais, pompes, LCD |
@@ -84,8 +84,8 @@ Une citerne se remplit par un système extérieur (hors étude). Trois détecteu
 | RESET | 7 | bouton → GND |
 | SDA | 8 | LV1 → HV1 → SDA du LCD |
 | SCL | 9 | LV2 → HV2 → SCL du LCD |
-| P1 | 1 | IN1 du module relais + LED jaune (220 Ω) |
-| P2 | 2 | IN2 du module relais + LED verte (220 Ω) |
+| P1 | 1 | IN1 du module relais + LED verte (220 Ω) |
+| P2 | 2 | IN2 du module relais + LED jaune (220 Ω) |
 | V1 | 42 | LED rouge (220 Ω) |
 | Sirène | 41 | 1 kΩ → base de Q1 ; 10 kΩ base → GND ; émetteur → GND ; collecteur → buzzer (−) ; buzzer (+) → +5 V |
 
@@ -134,19 +134,19 @@ gestion-citerne/
 |---|---|---|---|
 | Niveau 0 | 0 0 0 | P1 OFF, P2 OFF, voyant OFF, sirène OFF | conforme : LCD « CITERNE:NIVEAU 0 / P1:OFF P2:OFF » |
 | Niveau 1 | 1 0 0 | P1 ON, P2 OFF, voyant vert ON, sirène OFF | conforme : LCD « CITERNE:NIVEAU 1 / P1:ON P2:OFF » |
-| Niveau 2 | 1 1 0 | P1 ON, P2 ON,  voyant vert, jaune ON, sirène OFF | conforme : LCD « CITERNE:NIVEAU 2 / P1:ON P2:ON » |
-| Niveau critique | 1 1 1 | P1 ON, P2 ON, voyant vert, jaune, rouge ON, sirène ON | conforme : LCD « ALERTE CRTIQUE ! / P1:ON P2:ON » |
-| Retour 3 → 2 | 1 1 0 |  P1 ON, P2 ON, voyant vert, jaune ON, sirène OFF, deux pompes ON | conforme : LCD « CITERNE:NIVEAU 2 / P1:ON P2:ON » |
-| Retour au niveau 1 | 1 0 0 | P1 ON, P2 OFF | conforme : LCD « CITERNE:NIVEAU 1 / P1:ON P2:OFF  |
-| Retour au niveau 0 | 0 0 0 | toutes les sorties OFF | conforme : LCD « CITERNE:NIVEAU 0 / P1:OFF P2:OFF  |
+| Niveau 2 | 1 1 0 | P1 ON, P2 ON, voyant vert, jaune ON, sirène OFF | conforme : LCD « CITERNE:NIVEAU 2 / P1:ON P2:ON » |
+| Niveau critique | 1 1 1 | P1 ON, P2 ON, voyant vert, jaune, rouge ON, sirène ON | conforme : LCD « ALERTE CRITIQUE! / P1:ON P2:ON » |
+| Retour 3 → 2 | 1 1 0 | P1 ON, P2 ON, voyant vert, jaune ON, sirène OFF, deux pompes ON | conforme : LCD « CITERNE:NIVEAU 2 / P1:ON P2:ON » |
+| Retour au niveau 1 | 1 0 0 | P1 ON, P2 OFF | conforme : LCD « CITERNE:NIVEAU 1 / P1:ON P2:OFF » |
+| Retour au niveau 0 | 0 0 0 | toutes les sorties OFF | conforme : LCD « CITERNE:NIVEAU 0 / P1:OFF P2:OFF » |
 | État incohérent | 0 1 0 | anomalie détectée, état sûr appliqué | conforme : LCD « ERREUR NIVEAU / POMPES ARRETÉES » |
 | État incohérent | 0 0 1 | anomalie détectée, état sûr appliqué | conforme : LCD « ERREUR NIVEAU / POMPES ARRETÉES » |
 | État incohérent | 0 1 1 | anomalie détectée, état sûr appliqué | conforme : LCD « ERREUR NIVEAU / POMPES ARRETÉES » |
 | État incohérent | 1 0 1 | anomalie détectée, état sûr appliqué | conforme : LCD « ERREUR NIVEAU / POMPES ARRETÉES » |
-| Retourne erreur | 0 0 0 | RESET MANUELLE | conforme : LCD « ERREUR NIVEAU / APPUYER RESET » |
-| Retourne erreur | 1 0 0 | RESET MANUELLE | conforme : LCD « ERREUR NIVEAU / APPUYER RESET » |
-| Retourne erreur | 1 1 0 | RESET MANUELLE | conforme : LCD « ERREUR NIVEAU / APPUYER RESET » |
-| Retourne erreur | 1 1 1 | RESET MANUELLE | conforme : LCD « ERREUR NIVEAU / APPUYER RESET » |
+| Retourne erreur | 0 0 0 | RESET manuel | conforme : LCD « ERREUR NIVEAU / APPUYER RESET » |
+| Retourne erreur | 1 0 0 | RESET manuel | conforme : LCD « ERREUR NIVEAU / APPUYER RESET » |
+| Retourne erreur | 1 1 0 | RESET manuel | conforme : LCD « ERREUR NIVEAU / APPUYER RESET » |
+| Retourne erreur | 1 1 1 | RESET manuel | conforme : LCD « ERREUR NIVEAU / APPUYER RESET » |
 
 
 ## Limites connues
@@ -166,4 +166,4 @@ gestion-citerne/
 
 **Enzo** : BTS CIEL option ER, 1re année, 2026-2027.
 
-Ce projet a été réalisé avec l'aide de **Claude**, l'assistant IA d'[Anthropic](https://www.anthropic.com). Claude a contribué à la conception du câblage, à l'écriture et à la relecture du programme, aux schémas, aux diagrammes SysML et à cette documentation. Les choix techniques, les tests en simulation et la validation restent ceux de l'auteur. Les commits concernés portent la mention `Co-Authored-By: Claude`.
+Ce projet a été réalisé avec l'aide de Claude (Anthropic).
