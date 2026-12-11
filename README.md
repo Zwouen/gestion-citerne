@@ -35,12 +35,7 @@ Une citerne se remplit par un système extérieur (hors étude). Trois détecteu
 
 ![Schéma de fonctionnement](docs/schema_fonctionnement.png)
 
-<details>
-<summary>Chaîne d'information et chaîne d'énergie</summary>
-
 ![Chaîne d'information et chaîne d'énergie](docs/chaine_information.png)
-
-</details>
 
 ## Fonctionnement
 
